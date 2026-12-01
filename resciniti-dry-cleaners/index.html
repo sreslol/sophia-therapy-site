@@ -129,5 +129,26 @@
     <p class="credit">Powered by ResProd</p>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<script>
+  (function () {
+    var btn = document.querySelector('.back-to-top');
+    if (!btn) return;
+    function toggle() {
+      btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.85);
+    }
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    btn.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
+</script>
 </body>
 </html>
