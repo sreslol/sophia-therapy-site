@@ -23,3 +23,22 @@
     if (event.key === "Escape") setOpen(false);
   });
 })();
+
+(function () {
+  var btn = document.querySelector(".back-to-top");
+  if (!btn) return;
+  btn.hidden = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function update() {
+    btn.classList.toggle("is-visible", window.scrollY > window.innerHeight);
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+  });
+})();
